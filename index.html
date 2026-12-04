@@ -16,6 +16,7 @@
   --shadow:0 4px 16px rgba(30,42,76,.08); color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
 button,input,select{font:inherit;color:inherit}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -103,6 +104,43 @@ table{border-collapse:collapse;width:100%}
 .jump{background:none;border:0;padding:0;color:var(--ink);font-weight:700;text-decoration:underline;cursor:pointer}
 .notice.warn ul{margin-top:6px}
 .add-row{margin:8px 0 4px;max-width:200px}
+.custom-toggle{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:2px dashed var(--dash);border-radius:10px;cursor:pointer;max-width:460px}
+.custom-toggle input{width:18px;height:18px;margin-top:2px;accent-color:#B8860B}
+.custom-toggle b{display:block;font-size:14px}
+.custom-toggle small{display:block;font-size:12px;color:var(--muted)}
+.custom-toggle.on{border:2px solid var(--amber);background:var(--amber-soft)}
+.custom-banner{background:var(--amber-soft);color:var(--amber-ink);border-left:6px solid var(--amber);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px;box-shadow:var(--shadow)}
+.custom-banner b{font-size:16px}
+.two.solo{grid-template-columns:1fr}
+.qty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.qty-item{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:var(--bg);border-radius:8px;padding:8px 10px;border:1px solid transparent}
+.qty-item .n{font-size:13px;font-weight:600;grid-column:1/-1}
+.qty-item .in{font-size:13px;color:var(--muted)}
+.qty-item input{width:90px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:var(--card);font-variant-numeric:tabular-nums}
+.qty-item .b{font-size:11px;color:var(--muted);text-align:right}
+.qty-item.changed{border-color:var(--amber);background:var(--amber-soft)}
+.seg-form .full{grid-column:1/-1}
+/* 手動排：12 個月時間軸 */
+.tl-wrap{overflow-x:auto;margin:6px 0 10px}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(96px,1fr));gap:6px;min-width:1180px}
+.tl-cell{background:var(--bg);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.tl-m{font-size:11px;color:var(--muted);font-weight:600}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 6px;font-size:11px;text-align:left;cursor:pointer;line-height:1.35;color:var(--text)}
+.chip span{display:block;color:var(--muted)}
+.chip.locked{border:2px solid var(--navy2);background:var(--ice)}
+.chip.sample{cursor:default;display:inline-block}
+.tl-add{border:1px dashed var(--dash);background:transparent;border-radius:6px;color:var(--ink);cursor:pointer;padding:2px;font-weight:700;margin-top:auto}
+.tl-add:hover{background:var(--ice)}
+.tl-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:16px 0 0}
+.entries-detail summary{cursor:pointer;font-size:12px;color:var(--ink);font-weight:600;margin:4px 0}
+.seg-modal{max-width:520px}
+.seg-modal h3{margin:0 0 14px;font-size:16px}
+.seg-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg-form label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.seg-form input,.seg-form select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card);color:var(--text)}
+.seg-info{font-size:13px;margin:12px 0 2px}
+.seg-err{font-size:13px;color:var(--red);font-weight:600;min-height:18px;margin-bottom:6px}
+.btn.danger{color:var(--red)}
 .ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px}
 .tag.wide{width:auto;padding:0 8px;white-space:nowrap}
 .ai-slot{display:flex;align-items:center;gap:8px;min-width:0}
@@ -136,6 +174,16 @@ table{border-collapse:collapse;width:100%}
 .modal .row{display:flex;justify-content:flex-end;gap:8px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow);font-size:13px}
 .toast.info{background:var(--ice);color:var(--ink)} .toast.err{background:var(--red-soft);color:var(--red)}
+/* 嵌在進單總覽裡：存讀檔交給總覽；公司、業務、方案、合約日由進單資料決定 */
+.embed-only{display:none}
+body.embedded .embed-only{display:inline-block}
+body.embedded #btnLoad,body.embedded #btnSave{display:none}
+body.embedded #planSeg{pointer-events:none;opacity:.85}
+body.readonly .embed-only{display:none}
+body.readonly main input,body.readonly main select,body.readonly .seg{pointer-events:none}
+body.readonly main input,body.readonly main select{background:var(--bg)}
+body.readonly main .btn.add,body.readonly main .btn.ghost,body.readonly #btnRun,body.readonly #btnFill,body.readonly [data-demo],body.readonly .tl-add{display:none}
+body.readonly .chip{pointer-events:none}
 @media (max-width:520px){.topbar{padding:12px 16px}.topbar .actions{margin-left:0}}
 </style>
 </head>
@@ -143,9 +191,11 @@ table{border-collapse:collapse;width:100%}
 <header class="topbar">
   <div>
     <div class="eyebrow">100室內設計・店鋪方案</div>
-    <h1>店鋪方案排期工具 <span style="font-size:12px;font-weight:400;opacity:.75">版本 ap.v7</span></h1>
+    <h1>店鋪方案排期工具 <span style="font-size:12px;font-weight:400;opacity:.75">版本 ap.v8</span></h1>
   </div>
   <div class="actions">
+    <button class="btn embed-only" id="btnDraft">儲存草稿</button>
+    <button class="btn primary embed-only" id="btnSubmit">送出排期</button>
     <button class="btn" id="btnLoad">讀檔</button>
     <input type="file" id="fileLoad" accept=".json,application/json" hidden>
     <button class="btn" id="btnSave">存檔</button>
@@ -161,7 +211,9 @@ table{border-collapse:collapse;width:100%}
       <div class="field" style="grid-area:sales"><label>負責業務</label><input id="fSales" placeholder="請輸入業務名字"></div>
       <div class="field" style="grid-area:cs"><label>合約開始日</label><input id="fStart" type="date"></div>
       <div class="field" style="grid-area:ce"><label>合約結束日（自動，共365天）</label><input id="fEnd" readonly></div>
-      <div style="grid-area:plan"><div class="opt-title">方案</div><div class="seg" id="planSeg"></div></div>
+      <div style="grid-area:plan"><div class="opt-title">方案</div><div class="seg" id="planSeg"></div>
+        <label class="custom-toggle" id="customToggle"><input type="checkbox" id="fCustom">
+          <span><b>客製排程</b><small>客戶有指定排法：照客戶要求逐段手動排，不自動排程</small></span></label></div>
       <div class="field" style="grid-area:as"><label>廣告開始日</label><input id="fAdStart" type="date">
         <div class="field-rule">廣告開始日須在合約開始日後30日內配置</div><div class="field-err" id="adErr"></div></div>
       <div class="field" style="grid-area:ae"><label>廣告結束日（同合約結束日）</label><input id="fAdEnd" readonly></div>
@@ -169,8 +221,17 @@ table{border-collapse:collapse;width:100%}
     <div class="hint" id="windowHint"></div>
   </section>
 
-  <section class="two">
-    <div class="card">
+  <div class="custom-banner" id="customBanner" hidden>
+    <b>客製排程</b>　照客戶要求逐段排：到下方「權益明細」每項權益的月份點「＋」新增一段，作品、連結和門市縣市都在排程視窗裡直接填。
+  </div>
+  <section class="card" id="qtyCard" hidden>
+    <h2>權益數量（客製）</h2>
+    <div class="hint" style="margin:-8px 0 12px">預設是原方案的數量，可以照客戶談好的內容修改。業績認列的單價照原方案計算。</div>
+    <div class="qty-grid" id="qtyGrid"></div>
+    <div style="margin-top:12px"><button class="btn" id="qtyReset">恢復原方案數量</button></div>
+  </section>
+  <section class="two" id="listsRow">
+    <div class="card" id="worksCard">
       <h2><span class="num">2</span>客戶作品</h2>
       <div id="worksList"></div>
       <button class="btn add" id="addWork">＋ 新增作品</button>
@@ -185,15 +246,16 @@ table{border-collapse:collapse;width:100%}
   </section>
 
   <section class="card">
-    <h2><span class="num">4</span>排程設定</h2>
-    <div class="opts">
+    <h2><span class="num" id="stepSched">4</span>排程設定</h2>
+    <div class="opts" id="autoOpts">
       <div><div class="opt-title">置頂類（作品／公司列表置頂）</div><div class="seg" data-opt="pinMode"></div></div>
       <div><div class="opt-title">品牌曝光類的時間分布</div><div class="seg" data-opt="expoMode"></div></div>
       <div><div class="opt-title">品牌曝光類之間</div><div class="seg" data-opt="expoStagger"></div></div>
     </div>
     <div class="run-row">
       <button class="btn primary big" id="btnRun">一鍵自動排程</button>
-      <span class="hint" style="margin:0">從廣告開始日後的第一個週一起排，以週為單位，把權益全部用完。</span>
+      <button class="btn big" id="btnFill" hidden>自動補滿剩下的</button>
+      <span class="hint" style="margin:0" id="runHint"></span>
     </div>
     <div id="runMsg"></div>
   </section>
@@ -346,11 +408,12 @@ let state = {
   company: '', sales: '', plan: '標準版', start: '', adStart: '',
   works: [{ id: uid(), name: '', link: '' }],
   regions: [{ id: uid(), name: '' }],
-  opts: { pinMode: 'cont', expoMode: 'even', expoStagger: 'stagger' },
+  opts: { pinMode: 'cont', expoMode: 'even', expoStagger: 'stagger' }, custom: false, customQty: {},
   entries: [], aiPicks: [], pushPicks: [], deliver: {}, genWarns: {}, generated: false, scheduledFor: null,
 };
 let dirty = false, tab = 'detail';
-const markDirty = () => { dirty = true; };
+const EMBED = window.parent !== window;
+const markDirty = () => { dirty = true; if (EMBED) parent.postMessage({ type: 'dirty' }, '*'); };
 
 /* ================= 日期工具（以 UTC 日數計） ================= */
 const DAY = 86400000;
@@ -393,7 +456,30 @@ function windowInfo() {
 const monthIdx = (W, n) => { const [y, m] = ym(n); return W.months.findIndex(x => x[0] === y && x[1] === m); };
 
 /* ================= 方案查詢 ================= */
-const planGroups = () => PLANS[state.plan];
+// 客製排程可以改每項權益的數量（state.customQty，key = 權益代號或名稱）；單價仍照原方案
+const rowKey = r => r.key || r.name;
+function numQty(r) {
+  if (r.kind === 'pin' || r.kind === 'expo') return r.total;
+  if (r.kind === 'ai' || r.kind === 'push') return r.count;
+  const m = String(r.qty).match(/^(\d+)/); return m ? +m[1] : null;
+}
+function applyCustom(r) {
+  const n = state.custom && state.customQty ? state.customQty[rowKey(r)] : undefined;
+  if (n == null || n === numQty(r)) return r;
+  const c = { ...r };
+  if (r.kind === 'pin') Object.assign(c, { total: n, qty: n + '次' });
+  else if (r.kind === 'expo') Object.assign(c, { total: n, qty: n + '周' });
+  else if (r.kind === 'ai') Object.assign(c, { count: n, qty: n + '個', desc: `${n}個曝光作品名稱+連結` });
+  else if (r.kind === 'push') Object.assign(c, { count: n, qty: n + '則' });
+  else c.qty = String(r.qty).replace(/^\d+/, n);
+  return c;
+}
+let pgKey, pgCache;
+const planGroups = () => {
+  const key = state.plan + '|' + (state.custom ? JSON.stringify(state.customQty || {}) : '');
+  if (key !== pgKey) { pgKey = key; pgCache = PLANS[state.plan].map(g => ({ ...g, rows: g.rows.map(applyCustom) })); }
+  return pgCache;
+};
 const planRows = () => planGroups().flatMap(g => g.rows);
 const schedItems = () => planRows().filter(r => r.kind === 'pin' || r.kind === 'expo');
 const itemByKey = k => planRows().find(r => r.key === k);
@@ -568,6 +654,161 @@ function generateAll() {
   state.scheduledFor = { plan: state.plan, start: state.start, adStart: state.adStart };
 }
 
+/* ================= 手動排：客戶指定＋自動補滿 ================= */
+// 每段最小長度：置頂照方案的段長（入門 7 天；作品置頂其他 30、公司置頂其他 15），曝光 1 週
+const unitDays = it => it.kind === 'pin' ? (it.block || 7) : 7;
+// 保留目前所有段落（含客戶指定），只用剩餘額度補進空的時間
+function fillRemaining() {
+  const W = windowInfo(), works = validWorks(), regions = validRegions(), warns = {};
+  let added = 0;
+  const amount = (it, d) => it.kind === 'pin' ? `${d} 次` : `${numStr(d / 7)} 週`;
+  for (const it of schedItems()) {
+    const U = unitDays(it), isPin = it.kind === 'pin';
+    const mine = () => state.entries.filter(e => e.item === it.key);
+    let R = Math.round((it.total - usage(it)) * (isPin ? 1 : 7));   // 還剩幾天
+    if (R <= 0) continue;
+    if (R < U) { warns[it.key] = [`還有 ${amount(it, R)}不足一段（最少 ${isPin ? U + ' 天' : '1 週'}），沒有排入。`]; continue; }
+    // 有版位上限的：已用過的作品／縣市優先
+    const pickMax = (list, usedIds) => it.max ? [...list.filter(x => usedIds.includes(x.id)), ...list.filter(x => !usedIds.includes(x.id))].slice(0, it.max) : list;
+    const combos = it.type === 'work'
+      ? (() => { const ws = pickMax(works, [...new Set(mine().map(e => e.work))]); return ws.length && regions.length ? interleave(ws, regions) : []; })()
+      : pickMax(regions, [...new Set(mine().map(e => e.region))]).map(r => ({ work: null, region: r.id }));
+    if (!combos.length) { warns[it.key] = [it.type === 'work' ? '需要至少 1 個作品和 1 個區域' : '需要至少 1 個區域']; continue; }
+    const C = combos.length, slots = [];
+    for (let s0 = W.first; s0 + U - 1 <= W.L; s0 += U) slots.push({ s: s0, e: s0 + U - 1 });
+    const F = slots.length, even = (isPin ? state.opts.pinMode : state.opts.expoMode) === 'even';
+    const overlaps = (e, sl) => parse(e.start) <= sl.e && sl.s <= parse(e.end);
+    let ci = 0;
+    // 一輪一輪補：每輪每段時間最多多加一組，先把時間鋪開，不夠再疊
+    for (let pass = 0; pass < C && R >= U; pass++) {
+      let order = Array.from({ length: F }, (_, i) => i);
+      if (even) {
+        const need = Math.min(F, Math.ceil(R / U)), pick = [...new Set(Array.from({ length: need }, (_, i) => Math.floor(i * F / need)))];
+        order = [...pick, ...order.filter(i => !pick.includes(i))];
+      }
+      let any = false;
+      for (const si of order) {
+        if (R < U) break;
+        const sl = slots[si], here = mine().filter(e => overlaps(e, sl));
+        if (here.length > pass) continue;
+        for (let t = 0; t < C; t++) {
+          const c = combos[(ci + t) % C];
+          if (here.some(e => e.region === c.region && (e.work || null) === (c.work || null))) continue;
+          state.entries.push({ id: uid(), item: it.key, start: fmt(sl.s), end: fmt(sl.e), work: c.work, region: c.region });
+          ci = (ci + t + 1) % C; R -= U; added++; any = true; break;
+        }
+      }
+      if (!any) break;
+    }
+    if (R > 0) warns[it.key] = [`還有 ${amount(it, R)}排不進去：空的時間或組合不夠。建議增加作品或區域，或調整客戶指定的段落。`];
+  }
+  state.genWarns = warns; state.generated = true;
+  return added;
+}
+const TL_LEGEND = `<div class="tl-legend"><span class="chip locked sample">手動排入</span><span class="chip sample">自動排入</span>
+  <span>在月份格點「＋」新增一段；點已排的段落可以修改或刪除。手動排入或改過的段落，重新自動排程時會保留。</span></div>`;
+function timelineHTML(it, W) {
+  if (!W) return '';
+  const cells = W.months.map(() => []);
+  state.entries.filter(e => e.item === it.key).sort((a, b) => a.start.localeCompare(b.start)).forEach(e => {
+    const mi = monthIdx(W, parse(e.start)); if (mi >= 0) cells[mi].push(e);
+  });
+  return `<div class="tl-wrap"><div class="tl">${W.months.map(([y, m], i) => `<div class="tl-cell"><div class="tl-m">${y}/${m + 1}</div>
+    ${cells[i].map(e => `<button class="chip ${e.locked ? 'locked' : ''}" data-tl-edit="${e.id}" title="${e.locked ? '客戶指定' : '自動排入'}，點一下修改">${esc(regionLabel(e.region))}${it.type === 'work' ? '｜' + esc(workLabel(e.work)) : ''}<span>${md(parse(e.start))}-${md(parse(e.end))}（${it.kind === 'pin' ? entryDays(e) + '天' : numStr(entryDays(e) / 7) + '週'}）</span></button>`).join('')}
+    <button class="tl-add" data-tl-add="${it.key}|${i}" title="在這個月新增一段">＋</button></div>`).join('')}</div></div>`;
+}
+// 新增／修改一段（業務手動排的都標成客戶指定）
+function segModal(it, entry, mi) {
+  const W = windowInfo();
+  if (!W) { toast('請先修正合約開始日或廣告開始日', 'err'); return; }
+  const works = validWorks(), regions = validRegions();
+  const U = unitDays(it), isPin = it.kind === 'pin';
+  const nameOf = (list, id) => ((list.find(x => x.id === id) || {}).name || '').trim();
+  const regionNames = [...new Set([...regions.map(r => r.name.trim()), ...CITIES])];
+  const start0 = entry ? parse(entry.start) : Math.max(W.s, Date.UTC(W.months[mi][0], W.months[mi][1], 1) / DAY);
+  const len0 = entry ? entryDays(entry) : U;
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal seg-modal" role="dialog"><h3>${entry ? '修改' : '新增'}一段：${esc(it.name)}</h3>
+    <div class="seg-form">
+      <label>開始日<input type="date" id="sgStart" min="${fmt(W.s)}" max="${fmt(W.L)}" value="${fmt(start0)}"></label>
+      <label>長度<select id="sgLen"></select></label>
+      <label>縣市<input id="sgRegion" list="sgRegionList" placeholder="例：台中市" value="${esc(entry ? nameOf(state.regions, entry.region) : (regions[0] ? regions[0].name.trim() : ''))}">
+        <datalist id="sgRegionList">${regionNames.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
+      ${it.type === 'work' ? `<label>作品<input id="sgWork" list="sgWorkList" placeholder="直接輸入作品名稱" value="${esc(entry ? nameOf(state.works, entry.work) : (works[0] ? works[0].name.trim() : ''))}">
+        <datalist id="sgWorkList">${works.map(w => `<option value="${esc(w.name.trim())}">`).join('')}</datalist></label>
+      <label class="full">作品連結（選填，之後也能補）<input id="sgLink" placeholder="https://www.100.com.tw/works/..." value="${esc(entry ? ((state.works.find(w => w.id === entry.work) || {}).link || '') : (works[0] ? works[0].link || '' : ''))}"></label>` : ''}
+    </div>
+    <div class="hint" style="margin-top:6px">縣市和作品可以直接打字，也可以從清單挑；同一個作品的連結填一次就好。</div>
+    <div>
+    </div>
+    <div class="seg-info" id="sgInfo"></div><div class="seg-err" id="sgErr"></div>
+    <div class="row">${entry ? '<button class="btn ghost danger" data-a="del">刪除這段</button>' : ''}<span style="flex:1"></span>
+      <button class="btn" data-a="cancel">取消</button><button class="btn primary" data-a="ok">${entry ? '儲存' : '加入'}</button></div></div>`;
+  document.body.appendChild(bg);
+  const q = sel => bg.querySelector(sel);
+  const fillLen = () => {
+    const s = q('#sgStart').value ? parse(q('#sgStart').value) : W.s, cur = +q('#sgLen').value || len0;
+    const maxN = Math.max(1, Math.floor((W.L - s + 1) / U));
+    const opts = Array.from({ length: maxN }, (_, i) => (i + 1) * U);
+    if (!opts.includes(cur) && cur <= W.L - s + 1) opts.push(cur);   // 舊的段落長度不是整數倍時也保留
+    opts.sort((a, b) => a - b);
+    q('#sgLen').innerHTML = opts.map(d => `<option value="${d}" ${d === cur ? 'selected' : ''}>${isPin ? d + ' 天' : numStr(d / 7) + ' 週'}</option>`).join('');
+  };
+  const read = () => {
+    const s = q('#sgStart').value ? parse(q('#sgStart').value) : NaN, len = +q('#sgLen').value;
+    const rName = q('#sgRegion').value.trim(), wName = it.type === 'work' ? q('#sgWork').value.trim() : '';
+    const findId = (list, n) => (list.find(x => x.name.trim() === n) || {}).id;
+    const c = { s, e: s + len - 1, rName, wName,
+      region: findId(state.regions, rName) || 'new-region:' + rName,
+      work: it.type === 'work' ? (findId(state.works, wName) || 'new-work:' + wName) : null };
+    const others = state.entries.filter(e => e.item === it.key && e !== entry);
+    const used = others.reduce((n, e) => n + entryDays(e), 0) / (isPin ? 1 : 7), need = len / (isPin ? 1 : 7);
+    let err = '';
+    if (isNaN(s)) err = '請選開始日';
+    else if (!rName) err = '請輸入縣市';
+    else if (it.type === 'work' && !wName) err = '請輸入作品名稱';
+    else if (s < W.s || c.e > W.L) err = `超出排期範圍：要在 ${fmt(W.s)} ～ ${fmt(W.L)} 之內`;
+    else if (used + need > it.total + 1e-9) err = `超過權益數量：還剩 ${numStr(it.total - used)} ${unitName(it)}`;
+    else if (others.some(e => e.region === c.region && (e.work || null) === (c.work || null) && parse(e.start) <= c.e && c.s <= parse(e.end)))
+      err = it.type === 'work' ? '這個縣市＋作品在這段時間已經排過了' : '這個縣市在這段時間已經排過了';
+    else if (it.max) {
+      const key = it.type === 'work' ? 'work' : 'region', set = new Set(others.map(e => e[key])); set.add(c[key]);
+      if (set.size > it.max) err = `此版位最多 ${it.max} 個${it.type === 'work' ? '作品' : '縣市'}`;
+    }
+    q('#sgErr').textContent = err;
+    q('#sgInfo').textContent = isNaN(s) ? '' : `${fmt(c.s)} ～ ${fmt(c.e)}；${err ? '' : `加入後剩 ${numStr(Math.max(0, it.total - used - need))} ${unitName(it)}`}`;
+    return { c, err };
+  };
+  fillLen(); read();
+  q('#sgStart').onchange = () => { fillLen(); read(); };
+  ['#sgLen', '#sgRegion', '#sgWork'].forEach(sel => { const el = q(sel); if (el) { el.onchange = read; el.oninput = read; } });
+  if (q('#sgWork')) q('#sgWork').addEventListener('change', () => {
+    const w = state.works.find(x => x.name.trim() === q('#sgWork').value.trim()); q('#sgLink').value = w ? (w.link || '') : '';
+  });
+  bg.onclick = e => {
+    const b = e.target.closest('[data-a]');
+    if (e.target === bg || (b && b.dataset.a === 'cancel')) { bg.remove(); return; }
+    if (!b) return;
+    if (b.dataset.a === 'del') { state.entries = state.entries.filter(x => x !== entry); bg.remove(); markDirty(); renderResult(); return; }
+    const { c, err } = read(); if (err) return;
+    const ensure = (list, name, extra) => {
+      let x = list.find(v => v.name.trim() === name);
+      if (!x) {
+        const blank = list.find(v => !v.name.trim());   // 先用掉空白的那一列
+        if (blank) { blank.name = name; x = blank; } else { x = { id: uid(), name, ...extra }; list.push(x); }
+      }
+      return x.id;
+    };
+    const region = ensure(state.regions, c.rName, {});
+    const work = it.type === 'work' ? ensure(state.works, c.wName, { link: '' }) : null;
+    if (work && q('#sgLink').value.trim()) state.works.find(w => w.id === work).link = q('#sgLink').value.trim();
+    renderWorks(); renderRegions();
+    const data = { start: fmt(c.s), end: fmt(c.e), region, work, locked: true };
+    if (entry) Object.assign(entry, data); else state.entries.push({ id: uid(), item: it.key, ...data });
+    bg.remove(); markDirty(); renderResult();
+  };
+}
+
 /* ================= 用量計算與檢查 ================= */
 const entryDays = e => parse(e.end) - parse(e.start) + 1;
 function usage(item) {
@@ -634,6 +875,35 @@ function renderBasics() {
     renderSeg(el, OPTS[k], state.opts[k], v => { state.opts[k] = v; markDirty(); renderBasics(); });
   });
   renderWindow();
+  renderRunRow();
+}
+function renderQty() {
+  const cq = state.customQty || {};
+  $('#qtyGrid').innerHTML = PLANS[state.plan].flatMap(g => g.rows).filter(r => numQty(r) != null).map(r => {
+    const k = rowKey(r), base = numQty(r), cur = cq[k] ?? base;
+    const unit = r.kind === 'pin' ? '次' : r.kind === 'expo' ? '週' : String(r.qty).replace(/^\d+/, '').trim();
+    return `<label class="qty-item ${cur !== base ? 'changed' : ''}"><span class="n">${esc(r.name)}</span>
+      <span class="in"><input type="number" min="0" step="1" data-qty="${esc(k)}" value="${cur}"> ${esc(unit)}</span>
+      <span class="b">原方案 ${base}${esc(unit)}</span></label>`;
+  }).join('');
+}
+// 客製排程：只能逐段手動排（沒有自動排程、自動補滿），第 2 步作品清單隱藏，作品在排程視窗裡填
+const isCustom = () => !!state.custom;
+function renderRunRow() {
+  const custom = isCustom();
+  $('#fCustom').checked = custom;
+  $('#customToggle').classList.toggle('on', custom);
+  $('#customBanner').hidden = !custom;
+  $('#qtyCard').hidden = !custom;
+  if (custom) renderQty();
+  $('#listsRow').hidden = custom;   // 客製：作品和門市縣市都在排程視窗裡填
+  $('#stepSched').textContent = custom ? '2' : '4';
+  $('#autoOpts').hidden = custom;
+  $('#btnRun').textContent = custom ? (state.generated ? '前往客製排程' : '開始客製排程') : '一鍵自動排程';
+  $('#btnFill').hidden = custom || !state.generated;
+  $('#runHint').textContent = custom
+    ? '客製排程不會自動排：到下方每項權益的月份點「＋」照客戶要求逐段新增。'
+    : '從廣告開始日後的第一個週一起排，把權益全部用完。排完可以在時間軸上點著微調，微調過的段落重新排程時會保留。';
 }
 function renderWindow() {
   const W = windowInfo(), err = adError(), cs = state.start ? parse(state.start) : null;
@@ -650,7 +920,7 @@ function renderWindow() {
 async function pickPlan(p) {
   if (p === state.plan) return;
   if (state.entries.length && !(await ask(`切換成「${p}」會清除目前的排程，確定嗎？`, '切換方案'))) return;
-  state.plan = p; state.entries = []; state.aiPicks = []; state.pushPicks = []; state.deliver = {}; state.genWarns = {}; state.generated = false; state.scheduledFor = null;
+  state.plan = p; state.customQty = {}; state.entries = []; state.aiPicks = []; state.pushPicks = []; state.deliver = {}; state.genWarns = {}; state.generated = false; state.scheduledFor = null;
   markDirty(); renderBasics(); renderResult();
 }
 function renderWorks() {
@@ -706,7 +976,7 @@ function detailHTML(W) {
   const cards = items.map(it => itemCardHTML(it, W)).join('');
   const ai = planRows().find(r => r.kind === 'ai');
   const pu = planRows().find(r => r.kind === 'push');
-  return summary + cards + (ai ? aiCardHTML(ai) : '') + (pu ? pushCardHTML(pu, W) : '') + extrasHTML(W);
+  return summary + TL_LEGEND + cards + (ai ? aiCardHTML(ai) : '') + (pu ? pushCardHTML(pu, W) : '') + extrasHTML(W);
 }
 
 function itemCardHTML(it, W) {
@@ -742,11 +1012,13 @@ function itemCardHTML(it, W) {
     <div class="bar ${st.cls}"><span style="width:${pct}%"></span></div>
     ${gw}
     ${probCount ? `<div class="item-warn">有 ${probCount} 筆排程有問題（游標移到紅色列上可看原因）</div>` : ''}
+    ${timelineHTML(it, W)}
+    <details class="entries-detail"><summary>逐筆明細（${es.length} 筆，可直接改日期、縣市、作品）</summary>
     <div class="entries-wrap"><table class="entries">
       <thead><tr><th>區域</th>${it.type === 'work' ? '<th>作品</th>' : ''}<th>開始日</th><th>結束日</th><th style="text-align:right">用量</th><th></th></tr></thead>
       <tbody>${rows || `<tr><td colspan="6" class="hint">尚無排程</td></tr>`}</tbody>
     </table></div>
-    <div class="add-row"><button class="btn add" data-addentry="${it.key}">＋ 新增一筆</button></div>
+    <div class="add-row"><button class="btn add" data-addentry="${it.key}">＋ 新增一筆</button></div></details>
   </div>`;
 }
 
@@ -757,7 +1029,8 @@ function defaultAiPicks() {
   return it ? Array.from({ length: it.count }, (_, i) => ws[i] ? ws[i].id : '') : [];
 }
 function aiPicks(it) {
-  if (!Array.isArray(state.aiPicks) || state.aiPicks.length !== it.count) state.aiPicks = defaultAiPicks();
+  if (!Array.isArray(state.aiPicks) || !state.aiPicks.length) state.aiPicks = defaultAiPicks();
+  if (state.aiPicks.length !== it.count) state.aiPicks = Array.from({ length: it.count }, (_, i) => state.aiPicks[i] || '');
   return state.aiPicks;
 }
 const aiName = id => { const w = state.works.find(x => x.id === id && x.name.trim()); return w ? w.name.trim() : '待補'; };
@@ -786,7 +1059,8 @@ function defaultPushPicks() {
   return it ? Array.from({ length: it.count }, (_, i) => ws.length ? ws[i % ws.length].id : '') : [];
 }
 function pushPicks(it) {
-  if (!Array.isArray(state.pushPicks) || state.pushPicks.length !== it.count) state.pushPicks = defaultPushPicks();
+  if (!Array.isArray(state.pushPicks) || !state.pushPicks.length) state.pushPicks = defaultPushPicks();
+  if (state.pushPicks.length !== it.count) { const d = defaultPushPicks(); state.pushPicks = Array.from({ length: it.count }, (_, i) => state.pushPicks[i] ?? d[i] ?? ''); }
   return state.pushPicks;
 }
 function pushList(it, W) {
@@ -892,8 +1166,14 @@ function dailyRecognition(it, perDay, capDays, W) {
   });
   return roundMonths(vals);
 }
+const DELIVER_ROW = { ai: r => r.kind === 'ai', unbox: r => r.name === '開箱文', video: r => r.name === '短影音拍攝' };
+function priceList(k) {
+  const base = PRICES[state.plan][k]; if (!base) return null;
+  const row = planRows().find(DELIVER_ROW[k]), n = row ? numQty(row) : base.length;
+  return Array.from({ length: n }, (_, i) => base[Math.min(i, base.length - 1)]);
+}
 function deliverPicks(k) {
-  const n = (PRICES[state.plan][k] || []).length, cur = state.deliver[k] || [];
+  const n = (priceList(k) || []).length, cur = state.deliver[k] || [];
   return Array.from({ length: n }, (_, i) => cur[i] || '');
 }
 function revenueRows(W) {
@@ -907,7 +1187,7 @@ function revenueRows(W) {
       note: contract - done > 0 ? `還有 ${numStr((contract - done) / unit)} ${isWeek ? '週' : '次'}未排入` : '' });
   }
   for (const k of Object.keys(DELIVER)) {
-    const prices = P[k]; if (!prices) continue;
+    const prices = priceList(k); if (!prices || !prices.length) continue;
     const picks = deliverPicks(k), months = W.months.map(() => 0);
     let missing = 0;
     picks.forEach((v, i) => { const mi = W.months.findIndex(m => ymKey(m) === v); if (mi >= 0) months[mi] += prices[i]; else missing++; });
@@ -923,8 +1203,8 @@ function revenueHTML(W) {
   const totalMonths = W.months.map((_, i) => sum(r => r.months[i]));
   const contract = sum(r => r.contract), done = sum(r => r.done), pending = contract - done;
   const monthOpts = sel => `<option value="">未填</option>` + W.months.map(m => `<option value="${ymKey(m)}" ${ymKey(m) === sel ? 'selected' : ''}>${m[0]}/${m[1] + 1}</option>`).join('');
-  const deliverBlocks = Object.keys(DELIVER).filter(k => PRICES[state.plan][k]).map(k => {
-    const picks = deliverPicks(k), prices = PRICES[state.plan][k], ai = k === 'ai' ? aiList(aiItem()) : null;
+  const deliverBlocks = Object.keys(DELIVER).filter(k => (priceList(k) || []).length).map(k => {
+    const picks = deliverPicks(k), prices = priceList(k), ai = k === 'ai' ? aiList(aiItem()) : null;
     const cells = picks.map((v, i) => `<label class="ai-slot"><span class="tag wide">${k === 'ai' ? `${i + 1}. ${esc(ai[i])}` : `第${i + 1}${DELIVER[k].unit}`}｜${money(prices[i])}</span><select data-deliver="${k}|${i}">${monthOpts(v)}</select></label>`).join('');
     return `<div class="item-card"><div class="item-head"><div><h3>${DELIVER[k].name}：交付月份</h3><span class="sub">選了月份，金額就認列在那個月；沒選的算未認列</span></div>
       <div class="usage">已填 <b>${picks.filter(Boolean).length}</b> / ${picks.length}</div></div><div class="ai-grid">${cells}</div></div>`;
@@ -966,8 +1246,8 @@ async function exportRevenue() {
   put(tr, ['合計', '', '', sum(x => x.contract), ...W.months.map((_, i) => sum(x => x.months[i]) || null), sum(x => x.done), sum(x => x.pending)], true);
   // 交付明細
   let r = tr + 2;
-  Object.keys(DELIVER).filter(k => PRICES[state.plan][k]).forEach(k => {
-    const picks = deliverPicks(k), prices = PRICES[state.plan][k], ai = k === 'ai' ? aiList(aiItem()) : null;
+  Object.keys(DELIVER).filter(k => (priceList(k) || []).length).forEach(k => {
+    const picks = deliverPicks(k), prices = priceList(k), ai = k === 'ai' ? aiList(aiItem()) : null;
     ws.getCell(r, 1).value = `${DELIVER[k].name} 交付明細`; ws.getCell(r, 1).font = { bold: true }; r++;
     picks.forEach((v, i) => { put(r, [k === 'ai' ? `${i + 1}. ${ai[i]}` : `第${i + 1}${DELIVER[k].unit}`, prices[i], v ? v.replace('-', '/') : '未填']); r++; });
     r++;
@@ -1003,6 +1283,16 @@ $('#fStart').addEventListener('change', e => {
   markDirty(); renderWindow(); renderResult();
 });
 $('#fAdStart').addEventListener('change', e => { state.adStart = e.target.value; markDirty(); renderWindow(); renderResult(); });
+$('#qtyGrid').addEventListener('change', e => {
+  const k = e.target.dataset.qty; if (!k) return;
+  const row = PLANS[state.plan].flatMap(g => g.rows).find(r => rowKey(r) === k), base = numQty(row);
+  const n = Math.max(0, Math.floor(+e.target.value || 0));
+  state.customQty = state.customQty || {};
+  if (n === base) delete state.customQty[k]; else state.customQty[k] = n;
+  markDirty(); renderQty(); renderResult();
+});
+$('#qtyReset').onclick = () => { state.customQty = {}; markDirty(); renderQty(); renderResult(); };
+$('#fCustom').addEventListener('change', e => { state.custom = e.target.checked; $('#runMsg').innerHTML = ''; markDirty(); renderRunRow(); renderResult(); });
 $('#cityList').innerHTML = CITIES.map(c => `<option value="${c}">`).join('');
 
 $('#addWork').onclick = () => { state.works.push({ id: uid(), name: '', link: '' }); markDirty(); renderWorks(); $('#worksList').lastElementChild.querySelector('input').focus(); };
@@ -1028,17 +1318,45 @@ $('#regionsList').addEventListener('click', async e => {
   state.regions = state.regions.filter(r => r.id !== b.dataset.delregion); markDirty(); renderRegions(); renderResult();
 });
 
+$('#btnFill').onclick = () => {
+  if (!windowInfo()) { toast('請先修正合約開始日或廣告開始日', 'err'); return; }
+  const n = fillRemaining(); markDirty(); tab = 'detail';
+  const warnCount = Object.keys(state.genWarns).length;
+  $('#runMsg').innerHTML = warnCount
+    ? `<div class="notice warn"><b>已補上 ${n} 段，但有 ${warnCount} 項權益需要留意：</b><ul>${Object.entries(state.genWarns).map(([k, ws]) =>
+        `<li><button class="jump" data-jump="${k}">${esc(itemByKey(k).name)}</button>：${ws.map(esc).join(' ')}</li>`).join('')}</ul></div>`
+    : `<div class="notice info">已補上 ${n} 段，所有權益都剛好用完。客戶指定的段落沒有變動。</div>`;
+  renderResult(); $('#result').scrollIntoView({ behavior: 'smooth' });
+};
 $('#btnRun').onclick = async () => {
   const errs = [];
   if (!state.company.trim()) errs.push('請填公司名稱');
   if (!state.start) errs.push('請填合約開始日');
   else if (adError()) errs.push('廣告開始日須在合約開始日後30日內配置：' + adError());
-  if (!validWorks().length) errs.push('請至少填 1 個作品名稱');
-  if (!validRegions().length) errs.push('請至少填 1 個門市所在縣市');
+  const manual = isCustom();   // 客製排程可以在排程視窗裡直接輸入作品和縣市
+  if (!manual && !validWorks().length) errs.push('請至少填 1 個作品名稱');
+  if (!manual && !validRegions().length) errs.push('請至少填 1 個門市所在縣市');
   const msg = $('#runMsg');
   if (errs.length) { msg.innerHTML = `<div class="notice err">還不能排程：<ul>${errs.map(x => `<li>${x}</li>`).join('')}</ul></div>`; return; }
-  if (state.entries.length && !(await ask('重新自動排程會覆蓋目前的排程（包含手動調整），確定嗎？', '重新排程'))) return;
-  generateAll(); markDirty(); tab = 'detail';
+  if (isCustom()) {
+    if (!state.generated) {
+      state.entries = []; state.genWarns = {}; state.generated = true;
+      state.aiPicks = defaultAiPicks(); state.pushPicks = defaultPushPicks();
+      state.scheduledFor = { plan: state.plan, start: state.start, adStart: state.adStart };
+      markDirty();
+    }
+    tab = 'detail';
+    msg.innerHTML = '<div class="notice info">客製排程：在下方每項權益的月份點「＋」新增一段，點已排的段落可以修改或刪除。每項權益右上角會顯示還剩多少。</div>';
+    renderRunRow(); renderResult(); $('#result').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  const locked = state.entries.filter(e => e.locked);
+  if (state.entries.length && !(await ask(locked.length
+    ? `重新自動排程：客戶指定的 ${locked.length} 段會保留，其他部分重新排。確定嗎？`
+    : '重新自動排程會覆蓋目前的排程，確定嗎？', '重新排程'))) return;
+  if (locked.length && state.generated) { state.entries = locked; fillRemaining(); }
+  else generateAll();
+  markDirty(); tab = 'detail'; renderRunRow();
   const warnCount = Object.keys(state.genWarns).length;
   msg.innerHTML = warnCount
     ? `<div class="notice warn"><b>已完成排程，但有 ${warnCount} 項權益需要留意：</b><ul>${Object.entries(state.genWarns).map(([k, ws]) =>
@@ -1067,7 +1385,7 @@ $('#resultBody').addEventListener('change', e => {
   if (e.target.dataset.ai !== undefined) { state.aiPicks[+e.target.dataset.ai] = e.target.value; markDirty(); renderResult(); return; }
   const t = e.target, id = t.dataset.eid; if (!id) return;
   const en = state.entries.find(x => x.id === id);
-  en[t.dataset.f] = t.value;
+  en[t.dataset.f] = t.value; en.locked = true;
   if (t.dataset.f === 'start' && en.end && parse(en.end) < parse(en.start)) en.end = en.start;
   markDirty(); renderResult();
 });
@@ -1083,6 +1401,10 @@ $('#resultBody').addEventListener('click', e => {
     $('#runMsg').innerHTML = '<div class="notice info">已載入示範資料。換成客戶的資料後，再按一次「一鍵自動排程」即可。</div>';
     return;
   }
+  const tlAdd = e.target.closest('[data-tl-add]');
+  if (tlAdd) { const [k, mi] = tlAdd.dataset.tlAdd.split('|'); segModal(itemByKey(k), null, +mi); return; }
+  const tlEdit = e.target.closest('[data-tl-edit]');
+  if (tlEdit) { const en = state.entries.find(x => x.id === tlEdit.dataset.tlEdit); if (en) segModal(itemByKey(en.item), en); return; }
   const del = e.target.closest('[data-delentry]');
   if (del) { state.entries = state.entries.filter(x => x.id !== del.dataset.delentry); markDirty(); renderResult(); return; }
   const add = e.target.closest('[data-addentry]');
@@ -1091,7 +1413,7 @@ $('#resultBody').addEventListener('click', e => {
     if (!W || !state.regions.length) { toast('請先填合約開始日和門市區域', 'err'); return; }
     const s = W.first;
     state.entries.push({ id: uid(), item: it.key, start: fmt(s), end: fmt(s + 6), region: (validRegions()[0] || state.regions[0]).id,
-      work: it.type === 'work' ? (validWorks()[0] || state.works[0] || {}).id || null : null });
+      work: it.type === 'work' ? (validWorks()[0] || state.works[0] || {}).id || null : null, locked: true });
     markDirty(); renderResult();
   }
 });
@@ -1135,6 +1457,7 @@ $('#fileLoad').onchange = async e => {
     const data = JSON.parse(await f.text());
     if (data.app !== 'store-plan-scheduler' || !data.state || !PLANS[data.state.plan]) throw new Error('格式不符');
     state = { ...state, ...data.state, opts: { ...state.opts, ...data.state.opts } };
+    if (data.state.opts && data.state.opts.schedMode === 'manual') state.custom = true;
     if (!state.adStart) state.adStart = state.start;
     if (!state.deliver) state.deliver = {};
     dirty = false; $('#runMsg').innerHTML = '';
@@ -1214,6 +1537,7 @@ async function buildWorkbook() {
   const defs = new Map(planRows().map(d => [normName(d.name), d]));
   for (let r = hr + 1; r <= ws.rowCount; r++) {
     const def = defs.get(normName(ws.getCell(r, 2).text));
+    if (def && state.custom && def !== PLANS[state.plan].flatMap(g => g.rows).find(x => rowKey(x) === rowKey(def))) ws.getCell(r, 4).value = def.qty;   // 客製改過的數量
     if (!def || def.kind === 'info') continue;
     const descText = [ws.getCell(r, 5).text, ws.getCell(r, 6).text];
     let span = mergeSpan(r, MC);
@@ -1256,6 +1580,37 @@ $('#btnExport').onclick = async () => {
 
 function renderAll() { renderBasics(); renderWorks(); renderRegions(); renderResult(); }
 renderAll();
+
+/* ================= 嵌在進單總覽裡 ================= */
+// 總覽送來 {type:'load', state, mode:'edit'|'view', autogen, submitLabel}；這裡回傳 draft／submit／generated
+if (EMBED) {
+  const INITIAL = JSON.stringify(state);
+  const send = (type, extra) => parent.postMessage({ type, state: JSON.parse(JSON.stringify(state)), ...extra }, '*');
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type !== 'load') return;
+    state = { ...JSON.parse(INITIAL), ...d.state };
+    state.opts = { ...JSON.parse(INITIAL).opts, ...(d.state.opts || {}) };
+    if (!state.adStart) state.adStart = state.start;
+    if (!state.deliver) state.deliver = {};
+    document.body.classList.add('embedded');
+    document.body.classList.toggle('readonly', d.mode === 'view');
+    ['#fCompany', '#fSales', '#fStart'].forEach(sel => { $(sel).readOnly = true; });
+    $('#btnSubmit').textContent = d.submitLabel || '送出排期';
+    $('#runMsg').innerHTML = '';
+    if (d.autogen && !state.generated && state.start && !adError() && validWorks().length && validRegions().length) {
+      generateAll(); send('generated');
+    }
+    tab = 'detail'; dirty = false; renderAll();
+  });
+  $('#btnDraft').onclick = () => { send('draft'); dirty = false; toast('已儲存草稿'); };
+  $('#btnSubmit').onclick = () => {
+    if (!state.generated) { toast('請先按「一鍵自動排程」', 'err'); return; }
+    if (adError()) { toast('廣告開始日須在合約開始日後30日內配置，請先修正', 'err'); return; }
+    dirty = false; send('submit');
+  };
+  parent.postMessage({ type: 'ready' }, '*');
+}
 </script>
 </body>
 </html>
