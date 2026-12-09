@@ -224,7 +224,7 @@ body.readonly .mode-pick,body.readonly .rbar,body.readonly [data-rquick]{pointer
 <header class="topbar">
   <div>
     <div class="eyebrow">100室內設計・店鋪方案</div>
-    <h1>店鋪方案排期工具 <span style="font-size:12px;font-weight:400;opacity:.75">版本 ap.v10</span></h1>
+    <h1>店鋪方案排期工具 <span style="font-size:12px;font-weight:400;opacity:.75">版本 ap.v11</span></h1>
   </div>
   <div class="actions">
     <button class="btn embed-only" id="btnDraft">儲存草稿</button>
@@ -533,9 +533,11 @@ function comboCount(it) {
 function rangeMaxFit(it, R) {
   const C = comboCount(it);
   if (!R || !C) return null;
-  const U = unitDays(it), F = Math.floor((R.L - R.first + 1) / U);
+  const U = unitDays(it), F = Math.floor((R.L - pinBase(it, R) + 1) / U);
   return F * U * C / dayUnit(it);
 }
+// 區間排程的起排日：有段長的置頂（以天計）從走期開始日起排，不必等到週一；其他照週一起排
+const pinBase = (it, R) => it.kind === 'pin' && it.block ? R.s : R.first;
 function rangeAvail(it, R) { return Math.max(0, it.total - usedIn(it, R, false)); }
 // 「此次用」：業務填的優先；沒填就照走期長度佔剩下期間的比例，取到最小單位的倍數
 function rangeQty(it, R) {
@@ -809,7 +811,7 @@ function fillRemaining(opt = {}) {
     for (const U of sizes) {
       if (R < U) continue;
       const slots = [];
-      for (let s0 = W.first; s0 + U - 1 <= W.L; s0 += U) slots.push({ s: s0, e: s0 + U - 1 });
+      for (let s0 = RW ? pinBase(it, RW) : W.first; s0 + U - 1 <= W.L; s0 += U) slots.push({ s: s0, e: s0 + U - 1 });
       const F = slots.length;
       if (!F) continue;
       const off = RW && !isPin && state.opts.expoStagger === 'stagger' ? expoItems.indexOf(it) % F : 0;
@@ -1094,7 +1096,7 @@ function renderRange() {
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-rquick="3">3 個月</button><button class="btn" data-rquick="6">6 個月</button><button class="btn" data-rquick="end">到合約結束</button></div>
     </div>
     <div class="range-sum" id="rSum">${err ? '' : `${fmt(s)} ～ ${fmt(e)}，${durText(e - s + 1)}`}</div>
-    ${err ? `<div class="field-err">${esc(err)}</div>` : `<div class="hint">從走期內第一個週一（${fmt(R.first)}）起排${R.first > R.s ? `；前面 ${R.first - R.s} 天不足一週不排` : ''}。置頂每段固定天數，排不滿一段的天數不排。</div>`}
+    ${err ? `<div class="field-err">${esc(err)}</div>` : `<div class="hint">置頂從走期開始日（${fmt(R.s)}）起排，每段固定天數，排不滿一段的天數不排；品牌曝光從第一個週一（${fmt(R.first)}）起按週排${R.first > R.s ? `，前面 ${R.first - R.s} 天不足一週不排` : ''}。</div>`}
     <div class="entries-wrap" style="margin-top:12px"><table class="rq"><thead><tr><th>權益</th><th style="text-align:right">方案總量</th><th style="text-align:right">走期外已排</th><th style="text-align:right">可用</th><th style="text-align:right">此次用</th><th style="text-align:right">這段最多可排</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div style="margin-top:10px"><button class="btn" id="rQtyReset">此次用量恢復建議值</button> <span class="hint">建議值＝可用量 × 走期長度佔剩下廣告期間的比例，取到最小單位。</span></div>`;
   placeRangeBar();
